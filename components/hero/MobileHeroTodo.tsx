@@ -16,7 +16,7 @@ export function MobileHeroTodo() {
       {/* Rendered as "p", not "h1" — NotebookHero already holds the page's h1. */}
       <HandwrittenName as="p" />
       <p className={`${TYPE.body} mt-4 max-w-[40ch] text-ink`}>
-        Software engineer and researcher building at the intersection of both.
+        Applied Math + Computer Science @ Brown
       </p>
       <div className="mt-8 flex gap-6">
         <a href="#section-software" className="font-mono text-xs uppercase tracking-wide text-accent">
