@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { PLACEHOLDER_LABEL } from "@/lib/design/placeholder-label";
 import { shadowFor } from "@/lib/design/light";
@@ -28,6 +31,8 @@ interface HeroPhotoCardProps {
  * transform don't target the same element.
  */
 export function HeroPhotoCard({ src, isPlaceholder, alt, caption, offset, isTop, priority = false }: HeroPhotoCardProps) {
+  const [loaded, setLoaded] = useState(false);
+
   return (
     <div
       aria-hidden="true"
@@ -55,16 +60,24 @@ export function HeroPhotoCard({ src, isPlaceholder, alt, caption, offset, isTop,
             {PLACEHOLDER_LABEL}
           </div>
         ) : (
-          <Image
-            src={src}
-            alt={alt}
-            width={PHOTO_SIZE}
-            height={PHOTO_SIZE}
-            priority={priority}
-            className="block object-cover"
-            // Pins both dimensions explicitly (object-cover crops to fit).
-            style={{ width: PHOTO_SIZE, height: PHOTO_SIZE }}
-          />
+          <div className="relative" style={{ width: PHOTO_SIZE, height: PHOTO_SIZE }}>
+            {/* Skeleton shimmer sits under the photo until it loads (globals.css `.skeleton`). */}
+            <div className={`absolute inset-0 ${loaded ? "" : "skeleton"}`} />
+            <Image
+              src={src}
+              alt={alt}
+              width={PHOTO_SIZE}
+              height={PHOTO_SIZE}
+              priority={priority}
+              onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
+              className={`relative block object-cover transition-opacity duration-300 motion-reduce:transition-none ${
+                loaded ? "opacity-100" : "opacity-0"
+              }`}
+              // Pins both dimensions explicitly (object-cover crops to fit).
+              style={{ width: PHOTO_SIZE, height: PHOTO_SIZE }}
+            />
+          </div>
         )}
         <p className="mt-1 text-center font-mono text-[11px] tracking-wide text-ink-muted">{caption}</p>
       </div>

@@ -1,38 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { Footer } from "@/components/Footer";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { archivo, inter, newsreader, jetbrainsMono } from "@/lib/fonts";
 import "./globals.css";
-
-// Display / headings only — weight 700, tight tracking applied via utility classes.
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-});
-
-// UI / labels / summaries / nav / card text — the default body sans.
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-// Long-form article body inside MDX only. `preload: false` avoids
-// preloading this font on routes that don't render it.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  preload: false,
-});
-
-// Meta / labels / tags — uppercase, wide tracking, 11-12px via utility classes.
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
 
 const DESCRIPTION = "Software engineering + research portfolio.";
 

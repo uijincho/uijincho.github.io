@@ -114,6 +114,41 @@ body {
 }
 
 /*
+ * Image skeleton loader (HeroPhotoCard, HeroSticker). A soft ink-tinted
+ * band sweeps right-to-left over a --color-code fill until the image's
+ * onLoad fires and the image fades in over it. Static fill
+ * under reduced motion.
+ */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  background-color: var(--color-code);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-ink) 6%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+/*
  * Desk zone background photo fade (components/hero/NotebookHero.tsx).
  * mask-image on the photo's own <img>, eroding its alpha so body's base
  * color + grain show through underneath. Linear (not radial), fading

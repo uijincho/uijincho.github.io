@@ -4,9 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { JetBrains_Mono } from "next/font/google";
-
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400"] });
+import { jetbrainsMono as mono } from "@/lib/fonts";
 
 // Top-level nav links: Work and About. Individual projects are navigated via
 // the /work index sidebar, not here.

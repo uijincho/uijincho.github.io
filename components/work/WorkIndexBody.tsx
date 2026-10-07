@@ -4,9 +4,7 @@ import { WorkSidebar } from "@/components/work/WorkSidebar";
 import { ProjectSection } from "@/components/work/ProjectSection";
 import { WorkFilter } from "@/components/work/WorkFilter";
 
-import { JetBrains_Mono } from "next/font/google";
-
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400"] });
+import { jetbrainsMono as mono } from "@/lib/fonts";
 
 /**
  * The /work index content: sticky per-track table of contents

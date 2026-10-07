@@ -31,6 +31,7 @@ interface HeroStickerProps {
 export function HeroSticker({ sticker, src }: HeroStickerProps) {
   const { label, href, destination, x, y, size, rotate, tip } = sticker;
   const [dismissed, setDismissed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const wrapperRef = useRef<HTMLAnchorElement & HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -74,7 +75,21 @@ export function HeroSticker({ sticker, src }: HeroStickerProps) {
   );
 
   const image = (
-    <Image src={src} alt={href ? "" : label} fill sizes="10vw" className="object-contain" />
+    <>
+      {/* Stickers are transparent cutouts, so the skeleton is a soft inset circle rather than the full box. */}
+      {!loaded && <span aria-hidden="true" className="skeleton absolute inset-[15%] rounded-full" />}
+      <Image
+        src={src}
+        alt={href ? "" : label}
+        fill
+        sizes="10vw"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={`object-contain transition-opacity duration-300 motion-reduce:transition-none ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </>
   );
 
   if (href) {
