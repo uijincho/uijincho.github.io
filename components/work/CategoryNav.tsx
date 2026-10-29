@@ -31,12 +31,12 @@ export function CategoryNav({
             <a
               href={`#${p.slug}`}
               aria-current={activeSlug === p.slug ? "true" : undefined}
-              className={`-mx-2 block rounded px-2 py-1 font-mono text-xs uppercase transition-colors duration-150 ${
+              className={`-mx-2 block rounded px-2 py-1 font-mono text-xs transition-colors duration-150 ${
                 activeSlug === p.slug ? "bg-support/15 text-ink-muted" : "text-ink-muted hover:bg-support/15 hover:text-ink-muted"
               }`}
             >
               {/* Display text only; the href keeps the real hyphenated slug. */}
-              {String(i + 1).padStart(2, "0")} {p.slug.replace(/-/g, " ")}
+              {String(i + 1).padStart(2, "0")} {p.navTitle ?? p.slug.replace(/-/g, " ")}
             </a>
           </li>
         ))}
