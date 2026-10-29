@@ -2,8 +2,7 @@ import Link from "next/link";
 import type { Project, ProjectKind } from "@/lib/projects";
 import { KIND_LABEL, KIND_ACCENT_TEXT } from "@/lib/design/kind";
 import { TYPE } from "@/lib/design/type-scale";
-import { resolveImage } from "@/lib/design/images";
-import { ProjectThumbnail } from "@/components/work/ProjectThumbnail";
+import { FlatFrame } from "@/components/frames/FlatFrame";
 
 /**
  * One track's worth of entries in the /work index right column. Carries
@@ -43,7 +42,15 @@ export function ProjectSection({ kind, projects }: { kind: ProjectKind; projects
               </div>
 
               <div className="md:w-72 md:flex-none">
-                <ProjectThumbnail src={resolveImage(p.thumbnail).src} alt={`${p.title} — preview`} />
+                <FlatFrame
+                  src={p.thumbnail}
+                  alt={`${p.title} — preview`}
+                  width={180}
+                  height={112}
+                  fluid
+                  whiteBg
+                  className="w-full"
+                />
               </div>
             </Link>
           </li>

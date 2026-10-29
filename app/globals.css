@@ -53,19 +53,21 @@ body {
  * ~uijincho identity mark typing effect (components/hero/HandwrittenName.tsx).
  * Decorative only — animates the visible width of an aria-hidden copy,
  * never the real text. steps(9) and 9ch match the fixed 9-character
- * "~uijincho" string in a monospace font. Types once on page load over
- * --identity-type-duration, then stays put while the cursor keeps
- * blinking; it never clears and retypes.
+ * "~uijincho" string in a monospace font. Loops every --identity-cycle
+ * (default 15s); the cursor's blink duration below is derived from the
+ * same variable so the two stay in sync.
  */
 .identity-mark {
-  --identity-type-duration: 0.6s;
+  --identity-cycle: 15s;
 }
 
 @keyframes identity-typewriter {
-  from {
+  0% {
     width: 0;
+    animation-timing-function: steps(9, end);
   }
-  to {
+  3%,
+  100% {
     width: 9ch;
   }
 }
@@ -83,11 +85,11 @@ body {
 }
 
 .identity-typewriter {
-  animation: identity-typewriter var(--identity-type-duration) steps(9, end) both;
+  animation: identity-typewriter var(--identity-cycle) infinite;
 }
 
 .identity-cursor {
-  animation: identity-cursor-blink 1s steps(1, end) infinite;
+  animation: identity-cursor-blink calc(var(--identity-cycle) / 15) steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
