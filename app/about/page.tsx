@@ -78,9 +78,9 @@ export default function About() {
                   machine learning research
                 </Link>{" "}
                 with satellite data, published data journalism with{" "}
-                <Link href="/projects/bdhcab" className={BIO_LINK_CLASSES}>
+                <a href="https://projects.browndailyherald.com/2026/04/24/courses/" className={BIO_LINK_CLASSES}>
                   the Brown Daily Herald
-                </Link>
+                </a>
                 , and (will have) directed{" "}
                 <a href="https://hackatbrown.org" className={BIO_LINK_CLASSES}>
                   hackathons
