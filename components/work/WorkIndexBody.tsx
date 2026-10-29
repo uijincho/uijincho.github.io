@@ -15,15 +15,20 @@ import { jetbrainsMono as mono } from "@/lib/fonts";
  * Two nested widths: the outer div is a wide frame for large monitors;
  * the inner div caps and centers the actual editorial column so content
  * doesn't cluster to the left at wide viewports.
+ *
+ * `headingAs` lets the landing page demote the title to h2, since the
+ * hero already holds that page's h1.
  */
-export function WorkIndexBody() {
+export function WorkIndexBody({ headingAs: Heading = "h1" }: { headingAs?: "h1" | "h2" }) {
   const software = getProjectsByKind("software");
   const research = getProjectsByKind("research");
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-16">
       <div className="mx-auto max-w-5xl">
-        <h1 className={`${mono.className} text-[36px] leading-none tracking-tight text-accent`}>selected projects</h1>
+        <Heading className={`${mono.className} text-[36px] leading-none tracking-tight text-accent`}>
+          selected projects
+        </Heading>
 
         <div className="mt-12 md:grid md:grid-cols-[180px_1fr] md:gap-16">
           <aside className="hidden md:block">
