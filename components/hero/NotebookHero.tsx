@@ -99,18 +99,29 @@ export function NotebookHero() {
               <p className={`${TYPE.body} mt-4 text-ink`}>
                 Applied Math + Computer Science @ Brown
               </p>
-              <div className="mt-6 border-t border-rule pt-4">
-                <a href="#section-software" className="group flex items-baseline justify-between">
-                  <span className="font-mono text-xs uppercase tracking-wide text-accent group-hover:underline">
+              {/* Track links as ruled rows with a project count; the arrow nudges right on hover/focus. */}
+              <div className="mt-6 divide-y divide-rule border-y border-rule">
+                <a href="#section-software" className="group flex items-baseline gap-3 py-2.5">
+                  <span className="font-mono text-sm uppercase tracking-wide text-accent group-hover:underline">
                     Software
                   </span>
-                  <span className="font-mono text-xs text-ink-muted">&gt;</span>
+                  <span className="ml-auto font-mono text-xs text-ink-muted">
+                    {String(softwareCount).padStart(2, "0")} projects
+                  </span>
+                  <span className="font-mono text-sm text-accent transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none">
+                    &rarr;
+                  </span>
                 </a>
-                <a href="#section-research" className="group mt-2 flex items-baseline justify-between">
-                  <span className="font-mono text-xs uppercase tracking-wide text-support group-hover:underline">
+                <a href="#section-research" className="group flex items-baseline gap-3 py-2.5">
+                  <span className="font-mono text-sm uppercase tracking-wide text-support group-hover:underline">
                     Research
                   </span>
-                  <span className="font-mono text-xs text-ink-muted">&gt;</span>
+                  <span className="ml-auto font-mono text-xs text-ink-muted">
+                    {String(researchCount).padStart(2, "0")} projects
+                  </span>
+                  <span className="font-mono text-sm text-support transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none">
+                    &rarr;
+                  </span>
                 </a>
               </div>
             </div>
