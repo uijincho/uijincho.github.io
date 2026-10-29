@@ -19,6 +19,13 @@ function isSoleImageChild(children: React.ReactNode): boolean {
 }
 
 /**
+ * Readable line length for text blocks (~68 characters), matching the
+ * project summary above the article. Images, code, and embeds still span
+ * the full article width.
+ */
+const PROSE_MEASURE = "max-w-[68ch]";
+
+/**
  * Component overrides passed to <MDXRemote components={...} />.
  * Body prose renders in Newsreader (TYPE.bodySerif). Images go through
  * FlatFrame at a default 800x500 placeholder ratio.
@@ -32,19 +39,21 @@ export const mdxComponents = {
   ),
   p: (props: ComponentProps<"p">) => {
     if (isSoleImageChild(props.children)) return <>{props.children}</>;
-    return <p className={`${TYPE.bodySerif} mt-4 text-ink`} {...props} />;
+    return <p className={`${TYPE.bodySerif} ${PROSE_MEASURE} mt-4 text-ink`} {...props} />;
   },
   a: (props: ComponentProps<"a">) => (
     <a className="text-accent underline underline-offset-2 hover:no-underline" {...props} />
   ),
-  ul: (props: ComponentProps<"ul">) => <ul className={`${TYPE.bodySerif} mt-4 list-disc pl-6 text-ink`} {...props} />,
+  ul: (props: ComponentProps<"ul">) => (
+    <ul className={`${TYPE.bodySerif} ${PROSE_MEASURE} mt-4 list-disc pl-6 text-ink`} {...props} />
+  ),
   ol: (props: ComponentProps<"ol">) => (
-    <ol className={`${TYPE.bodySerif} mt-4 list-decimal pl-6 text-ink`} {...props} />
+    <ol className={`${TYPE.bodySerif} ${PROSE_MEASURE} mt-4 list-decimal pl-6 text-ink`} {...props} />
   ),
   li: (props: ComponentProps<"li">) => <li className="mt-1" {...props} />,
   strong: (props: ComponentProps<"strong">) => <strong className="font-semibold text-ink" {...props} />,
   blockquote: (props: ComponentProps<"blockquote">) => (
-    <blockquote className="mt-4 border-l-2 border-rule pl-4 text-ink-muted italic" {...props} />
+    <blockquote className={`${PROSE_MEASURE} mt-4 border-l-2 border-rule pl-4 text-ink-muted italic`} {...props} />
   ),
   // Inline `code` gets a small mono chip; stripped back off inside fenced blocks (see `pre` below).
   code: (props: ComponentProps<"code">) => (
