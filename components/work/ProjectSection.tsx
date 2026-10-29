@@ -24,12 +24,8 @@ export function ProjectSection({ kind, projects }: { kind: ProjectKind; projects
           <li key={p.slug} id={p.slug} className="scroll-mt-24">
             <Link href={`/projects/${p.slug}`} className="group flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
               <div className="md:flex-1">
-                <div className="flex items-baseline gap-3">
-                  <span className={`font-mono text-sm ${KIND_ACCENT_TEXT[kind]}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={`${TYPE.meta} ${KIND_ACCENT_TEXT[kind]}`}>{KIND_LABEL[kind]}</span>
-                </div>
+                {/* Index number only; the section heading above already names the track. */}
+                <span className={`font-mono text-sm ${KIND_ACCENT_TEXT[kind]}`}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className={`${TYPE.heading} mt-1 text-ink group-hover:underline`}>{p.title}</h3>
                 <p className={`${TYPE.body} mt-2 max-w-[60ch] text-ink-muted`}>{p.summary}</p>
 
