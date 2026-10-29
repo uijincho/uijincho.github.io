@@ -16,6 +16,8 @@ interface ProjectLinksBase {
 
 interface ProjectFrontmatterBase {
   title: string;
+  /** Short name for the /work sidebar (e.g. "GoIgnite"); falls back to the slug. */
+  navTitle?: string;
   slug: string;
   order: number;
   summary: string;
@@ -95,8 +97,13 @@ function validateFrontmatter(file: string, data: Record<string, unknown>): Proje
     }
   }
 
+  if ("navTitle" in data && !isNonEmptyString(data.navTitle)) {
+    throw new ProjectValidationError(file, `"navTitle" must be a non-empty string if present`);
+  }
+
   const base = {
     title: data.title as string,
+    navTitle: data.navTitle as string | undefined,
     slug: data.slug as string,
     order: data.order as number,
     summary: data.summary as string,
