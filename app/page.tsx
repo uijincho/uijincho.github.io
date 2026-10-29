@@ -35,7 +35,7 @@ export default function Home() {
         </div>
 
         {/* Zone 2: the full /work index, scrolled directly into from the hero. */}
-        <WorkIndexBody />
+        <WorkIndexBody headingAs="h2" />
       </main>
     </>
   );
