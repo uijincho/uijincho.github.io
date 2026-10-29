@@ -115,6 +115,9 @@ export default function About() {
               <p className="mt-1 font-mono text-xs uppercase tracking-wide text-ink-muted">
                 B.S. Applied Mathematics-Computer Science
               </p>
+              <p className="mt-1 font-mono text-xs uppercase tracking-wide text-ink-muted">
+                B.A. Education Studies
+              </p>
 
               <ContactIcons className="mt-6" />
             </div>
