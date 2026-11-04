@@ -101,7 +101,8 @@ export function HeroPhotoStack({ photos }: { photos: ResolvedHeroPhoto[] }) {
               caption={photo.caption}
               offset={offset}
               isTop={isTop}
-              priority
+              // Only the initially-top photo is preloaded; the rest load normally behind it.
+              preload={photoIndex === 0}
             />
           );
         })}

@@ -34,7 +34,7 @@ export const HERO_STICKERS: HeroSticker[] = [
   {
     src: "/images/stickers/food.png",
     label: "check out my beli",
-    href: "https://beliaapp.co/app/RedBeane",
+    href: "https://beliapp.co/app/RedBeane",
     destination: "my beli account",
     x: 84,
     y: 16,
