@@ -17,8 +17,8 @@ interface HeroPhotoCardProps {
   offset: HeroStackOffset;
   /** True only for whichever card sits at depth 0; applies the hover/focus lift. */
   isTop: boolean;
-  /** Marks the image as high-priority for LCP; all hero cards pass true. */
-  priority?: boolean;
+  /** Preloads the image (LCP); only the card on top at first paint passes true. */
+  preload?: boolean;
 }
 
 /**
@@ -30,7 +30,7 @@ interface HeroPhotoCardProps {
  * `isTop`. Kept separate so the positional transform and the hover
  * transform don't target the same element.
  */
-export function HeroPhotoCard({ src, isPlaceholder, alt, caption, offset, isTop, priority = false }: HeroPhotoCardProps) {
+export function HeroPhotoCard({ src, isPlaceholder, alt, caption, offset, isTop, preload = false }: HeroPhotoCardProps) {
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -68,7 +68,7 @@ export function HeroPhotoCard({ src, isPlaceholder, alt, caption, offset, isTop,
               alt={alt}
               width={PHOTO_SIZE}
               height={PHOTO_SIZE}
-              priority={priority}
+              preload={preload}
               onLoad={() => setLoaded(true)}
               onError={() => setLoaded(true)}
               className={`relative block object-cover transition-opacity duration-300 motion-reduce:transition-none ${

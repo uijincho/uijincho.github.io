@@ -21,7 +21,7 @@ export function NotebookHero() {
   const softwareCount = getProjectsByKind("software").length;
   const researchCount = getProjectsByKind("research").length;
   // Skip the photo layer entirely if the file is missing.
-  const deskPhoto = resolveImage("/images/hero/desk-bg.jpg");
+  const deskPhoto = resolveImage("/images/hero/desk-bg.webp");
   const resolvedPhotos = HERO_PHOTOS.map((photo) => {
     const { src, isPlaceholder } = resolveImage(photo.src);
     return { src, isPlaceholder, caption: photo.caption, alt: photo.alt };
@@ -48,7 +48,7 @@ export function NotebookHero() {
             src={deskPhoto.src}
             alt=""
             fill
-            priority
+            preload
             sizes="1600px"
             className="hero-desk-mask object-cover"
           />
